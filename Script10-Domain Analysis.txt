@@ -1,0 +1,24 @@
+if {"Domain","PromptTone","Response_SentimentScore"}.issubset(df.columns):
+    domain_means = df.groupby(["Domain","PromptTone"])["Response_SentimentScore"].mean().unstack()
+    print("\n=== Mean Sentiment by Domain & Tone ===")
+    display(domain_means)
+
+    # Bar chart per domain
+    plt.figure()
+    domains = list(domain_means.index)
+    tones = list(domain_means.columns)
+    x = np.arange(len(domains))
+    width = 0.35
+
+    for i, tone in enumerate(tones):
+        vals = domain_means[tone].values
+        plt.bar(x + (i - (len(tones)-1)/2)*width, vals, width, label=str(tone))
+    plt.xticks(x, domains, rotation=15, ha="right")
+    plt.ylabel("Mean Response_SentimentScore")
+    plt.title("Sentiment by Domain & Tone")
+    plt.legend()
+    plt.tight_layout()
+    plt.show()
+else:
+    print("Skipping domain analysis: required columns missing.")
+
